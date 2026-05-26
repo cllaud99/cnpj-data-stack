@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: dim_empresas
+    description: "Tabela dimensional de empresas com atributos decodificados e contagem de filiais ativas."
+    tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "capital_social >= 0"
+    columns:
+      - name: cnpj_basico
+        description: "Raiz do CNPJ."
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_estabelecimentos
+    description: "Tabela de fatos de estabelecimentos com idade da empresa e CNAE mapeado."
+    tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "data_abertura <= current_date"
+    columns:
+      - name: cnpj
+        description: "CNPJ completo."
+        tests:
+          - unique
+          - not_null
+      - name: cnpj_basico
+        description: "Join com dim_empresas."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_empresas')
+              field: cnpj_basico
+      - name: data_abertura
+        description: "Data de início de atividade do estabelecimento."
+        tests:
+          - not_null
+
+
+  - name: dim_socios
+    description: "Tabela dimensional de sócios com tipo e cargos decodificados."
+    columns:
+      - name: cnpj_basico
+        description: "Join com dim_empresas."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_empresas')
+              field: cnpj_basico
+
+  - name: dm_cnpj_analytics
+    description: "Data Mart agregado consolidado de aberturas de empresas por ano, estado e setor."
+    columns:
+      - name: ano_abertura
+        tests:
+          - not_null
+      - name: uf
+        tests:
+          - not_null
+      - name: cnae_principal_descricao
+        tests:
+          - not_null

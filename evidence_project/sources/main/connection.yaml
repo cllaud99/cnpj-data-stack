@@ -1,0 +1,4 @@
+name: main
+type: duckdb
+options:
+  filename: ../../../data/warehouse.duckdb

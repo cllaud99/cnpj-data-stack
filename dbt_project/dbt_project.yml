@@ -1,0 +1,42 @@
+name: 'cnpj_analytics'
+version: '1.0.0'
+config-version: 2
+
+# Conectará ao DuckDB
+profile: 'cnpj_profile'
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  cnpj_analytics:
+    # Por padrão, staging são views e marts são tabelas
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+vars:
+  elementary:
+    enable_on_run_start: false
+    enable_on_run_end: false
+    disable_dbt_artifacts_autoupload: true
+    disable_run_results: true
+    disable_tests_results: true
+  elementary_enable_on_run_start: false
+  elementary_enable_on_run_end: false
+  disable_dbt_artifacts_autoupload: true
+  disable_run_results: true
+
+
+
+
+

@@ -1,0 +1,207 @@
+2026-05-25 23:00:20 — INFO — Running with edr=0.23.4
+2026-05-25 23:00:26 — INFO — Running with edr=0.23.4
+2026-05-25 23:02:29 — INFO — Running with edr=0.23.4
+2026-05-25 23:02:30 — DEBUG — Resolved adapter type 'duckdb' for target 'dev'
+2026-05-25 23:02:30 — DEBUG — Profile 'elementary' not found in profiles.yml
+2026-05-25 23:02:30 — INFO — Installing packages for edr internal dbt package...
+2026-05-25 23:02:30 — INFO — Running dbt command --log-format json deps --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:02:31 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+[31;20m2026-05-25 23:02:32 — ERROR — Unable to get the latest invocation: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'[0m
+2026-05-25 23:02:32 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:02:33 — DEBUG — Could not get warehouse info.
+Traceback (most recent call last):
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/data_monitoring/data_monitoring.py", line 142, in _get_warehouse_info
+    self.internal_dbt_runner.run_operation(
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 351, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 209, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 331, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 393, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 246, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-05-25 23:02:33 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+[31;20m2026-05-25 23:02:33 — ERROR — Failed to parse Elementary's database and schema.[0m
+2026-05-25 23:02:33 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+[31;20m2026-05-25 23:02:34 — ERROR — Could not generate the report - Error: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+Please reach out to our community for help with this issue.[0m
+Traceback (most recent call last):
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/api/report/report.py", line 84, in get_report_data
+    tests_api = TestsAPI(
+                ^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 52, in __init__
+    self.test_results_db_rows = self._get_test_results_db_rows(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 64, in _get_test_results_db_rows
+    return self.tests_fetcher.get_all_test_results_db_rows(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/fetchers/tests/tests.py", line 26, in get_all_test_results_db_rows
+    run_operation_response = self.dbt_runner.run_operation(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 351, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 209, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 331, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 393, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 246, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+Runtime Error
+  Could not find profile named 'elementary'
+2026-05-25 23:02:43 — INFO — Running with edr=0.23.4
+2026-05-25 23:02:44 — DEBUG — Resolved adapter type 'duckdb' for target 'dev'
+2026-05-25 23:02:44 — DEBUG — Resolved adapter type 'duckdb' for target 'dev'
+2026-05-25 23:02:44 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:02:47 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 3186
+2026-05-25 23:02:47 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:02:48 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 510
+[33;20m2026-05-25 23:02:48 — WARNING — You are using incompatible versions between edr (0.23.4) and Elementary's dbt package (0.15.0).
+ To fix please update your packages.yml, and run:
+dbt deps && dbt run --select elementary
+[0m
+2026-05-25 23:02:48 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:02:49 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 434
+2026-05-25 23:02:49 — INFO — Elementary's database and schema: 'warehouse.main'
+2026-05-25 23:02:49 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+[31;20m2026-05-25 23:02:50 — ERROR — Could not generate the report - Error: Failed to run dbt command.
+{"info": {"name": "RunningOperationCaughtError", "code": "Q001", "msg": "Encountered an error while running operation: Runtime Error\n  Catalog Error: Table with name dbt_tests does not exist!\n  Did you mean \"dbt_run_results\"?\n  \n  LINE 33:         select * from \"warehouse\".\"main\".\"dbt_tests\"\n                                 ^", "level": "error", "invocationId": "bc66908b-7bf8-4cf3-8e31-22dbf8a9cf80", "pid": 32930, "thread": "MainThread", "ts": "2026-05-26T02:02:49.622988Z"}, "data": {"exc": "Runtime Error\n  Catalog Error: Table with name dbt_tests does not exist!\n  Did you mean \"dbt_run_results\"?\n  \n  LINE 33:         select * from \"warehouse\".\"main\".\"dbt_tests\"\n                                 ^"}}
+Please reach out to our community for help with this issue.[0m
+Traceback (most recent call last):
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/api/report/report.py", line 84, in get_report_data
+    tests_api = TestsAPI(
+                ^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 52, in __init__
+    self.test_results_db_rows = self._get_test_results_db_rows(
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/api/tests/tests.py", line 64, in _get_test_results_db_rows
+    return self.tests_fetcher.get_all_test_results_db_rows(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/fetchers/tests/tests.py", line 26, in get_all_test_results_db_rows
+    run_operation_response = self.dbt_runner.run_operation(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 351, in run_operation
+    result = self._run_command(
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 209, in _run_command
+    return self._inner_run_command_with_retries(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 331, in wrapped_f
+    return copy(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 393, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/clients/dbt/command_line_dbt_runner.py", line 246, in _inner_run_command_with_retries
+    result = self._inner_run_command(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/clients/dbt/api_dbt_runner.py", line 59, in _inner_run_command
+    raise DbtCommandError(
+elementary.exceptions.exceptions.DbtCommandError: Failed to run dbt command.
+{"info": {"name": "RunningOperationCaughtError", "code": "Q001", "msg": "Encountered an error while running operation: Runtime Error\n  Catalog Error: Table with name dbt_tests does not exist!\n  Did you mean \"dbt_run_results\"?\n  \n  LINE 33:         select * from \"warehouse\".\"main\".\"dbt_tests\"\n                                 ^", "level": "error", "invocationId": "bc66908b-7bf8-4cf3-8e31-22dbf8a9cf80", "pid": 32930, "thread": "MainThread", "ts": "2026-05-26T02:02:49.622988Z"}, "data": {"exc": "Runtime Error\n  Catalog Error: Table with name dbt_tests does not exist!\n  Did you mean \"dbt_run_results\"?\n  \n  LINE 33:         select * from \"warehouse\".\"main\".\"dbt_tests\"\n                                 ^"}}
+2026-05-25 23:03:23 — INFO — Running with edr=0.23.4
+2026-05-25 23:03:24 — DEBUG — Resolved adapter type 'duckdb' for target 'dev'
+2026-05-25 23:03:24 — DEBUG — Resolved adapter type 'duckdb' for target 'dev'
+2026-05-25 23:03:24 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:03:25 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_latest_invocation", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 3194
+2026-05-25 23:03:25 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:03:26 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_adapter_type_and_unique_id", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 510
+2026-05-25 23:03:26 — INFO — edr (0.23.4) and Elementary's dbt package (0.23.1) are compatible.
+2026-05-25 23:03:26 — DEBUG — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:03:27 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_elementary_database_and_schema", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 434
+2026-05-25 23:03:27 — INFO — Elementary's database and schema: 'warehouse.main'
+2026-05-25 23:03:27 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:03:30 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_test_results", "macro_args": {"days_back": 7, "invocations_per_test": 720, "disable_passed_test_metrics": false}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 402
+2026-05-25 23:03:30 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_source_freshness_results", "macro_args": {"days_back": 7, "invocations_per_test": 720}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:03:31 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_source_freshness_results", "macro_args": {"days_back": 7, "invocations_per_test": 720}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 402
+2026-05-25 23:03:31 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_seeds", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:03:32 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_seeds", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 402
+2026-05-25 23:03:32 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_snapshots", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:03:32 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_snapshots", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 402
+2026-05-25 23:03:32 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models", "macro_args": {"exclude_elementary": true}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:03:33 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models", "macro_args": {"exclude_elementary": true}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 8584
+2026-05-25 23:03:33 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_sources", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:03:34 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_sources", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 2756
+2026-05-25 23:03:34 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_exposures", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:03:35 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_exposures", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 402
+2026-05-25 23:03:35 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_singular_tests", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:03:35 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_singular_tests", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 402
+2026-05-25 23:03:35 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_runs", "macro_args": {"days_back": 7, "exclude_elementary": true}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:03:36 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_runs", "macro_args": {"days_back": 7, "exclude_elementary": true}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 402
+2026-05-25 23:03:36 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_dbt_models_test_coverage", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:03:37 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_dbt_models_test_coverage", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 1874
+2026-05-25 23:03:37 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_tests", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:03:38 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_tests", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 46560
+2026-05-25 23:03:38 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_nodes_depends_on_nodes", "macro_args": {"exclude_elementary": true}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:03:39 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_nodes_depends_on_nodes", "macro_args": {"exclude_elementary": true}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 4686
+2026-05-25 23:03:39 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_latest_invocation", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:03:40 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_latest_invocation", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 402
+2026-05-25 23:03:40 — INFO — Running dbt command --log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_latest_invocations_data", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project
+2026-05-25 23:03:40 — DEBUG — Result bytes size for command '--log-format json run-operation elementary.log_macro_results --args {"macro_name": "elementary_cli.get_models_latest_invocations_data", "macro_args": {}} --project-dir /home/pontes/mds/.venv/lib/python3.12/site-packages/elementary/monitor/dbt_project --profiles-dir /home/pontes/mds/dbt_project' is 402

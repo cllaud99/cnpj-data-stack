@@ -8,3 +8,40 @@ wheels/
 
 # Virtual environments
 .venv
+venv/
+env/
+
+# dbt & DuckDB
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+data/
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp
+
+# NodeJS & Evidence.dev
+node_modules/
+.evidence/
+.evidence-dev/
+evidence_project/build/
+evidence_project/.evidence/
+evidence_project/.evidence-dev/
+evidence_project/.npm/
+
+# Airflow
+airflow_project/logs/
+airflow_project/*.pid
+airflow_project/*.cfg
+airflow_project/*.db
+airflow_project/standalone_admin_password.txt
+
+# Universal/OS files
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+.env
+.env.*

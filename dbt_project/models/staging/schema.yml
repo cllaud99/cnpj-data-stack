@@ -1,0 +1,52 @@
+version: 2
+
+sources:
+  - name: raw_source
+    schema: main  # DuckDB standard schema
+    tables:
+      - name: raw_empresas
+      - name: raw_estabelecimentos
+      - name: raw_socios
+
+models:
+  - name: stg_empresas
+    description: "Tabela limpa de matrizes (Empresas) com CNPJ básico válido."
+    columns:
+      - name: cnpj_basico
+        description: "Identificador de 8 dígitos de raiz do CNPJ."
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_estabelecimentos
+    description: "Tabela limpa de estabelecimentos (Matrizes e Filiais) com CNPJ de 14 dígitos."
+    columns:
+      - name: cnpj
+        description: "CNPJ completo com 14 dígitos."
+        tests:
+          - unique
+          - not_null
+      - name: cnpj_basico
+        description: "Join com a tabela de empresas."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_empresas')
+              field: cnpj_basico
+      - name: uf
+        description: "Sigla da Unidade Federativa."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO']
+
+  - name: stg_socios
+    description: "Tabela limpa de sócios e administradores."
+    columns:
+      - name: cnpj_basico
+        description: "Relacionamento com a empresa."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_empresas')
+              field: cnpj_basico

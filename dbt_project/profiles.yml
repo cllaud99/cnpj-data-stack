@@ -1,0 +1,15 @@
+cnpj_profile:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '/home/pontes/mds/data/warehouse.duckdb') }}"
+      threads: 4
+
+elementary:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '/home/pontes/mds/data/warehouse.duckdb') }}"
+      threads: 4
